@@ -1,0 +1,210 @@
+{
+  "reference_url": "https://tmbwg.github.io/turbmodels/backstep_val.html",
+  "measured_reattachment_x_over_h": 6.26,
+  "measured_reattachment_uncertainty_x_over_h": 0.1,
+  "measured_profile_station_x_over_h": 4.0,
+  "step_height_m": 0.0127,
+  "common_inlet_speed_m_s": 44.2,
+  "reverse_flow_area_definition": "0 <= x/H <= 15 and u/U_inlet < -0.01, sampled on a regular grid",
+  "late_iteration_screening_limits": {
+    "reattachment_shift_over_h": 0.1,
+    "relative_loss_shift": 0.01
+  },
+  "runs": {
+    "step-nominal": {
+      "cells": 17328,
+      "solver_iteration": 3600.0,
+      "ramp_length_over_h": 0.0,
+      "reattachment_x_over_h": 6.5288502577043985,
+      "reattachment_status": "wall_shear_zero_crossing",
+      "section_volume_and_total_pressure": [
+        {
+          "x_over_h": -4.0,
+          "volume_flux_m3_s": 0.05700006732359814,
+          "mean_kinematic_total_pressure_m2_s2": 857.6519225640673
+        },
+        {
+          "x_over_h": 20.0,
+          "volume_flux_m3_s": 0.0568514230616492,
+          "mean_kinematic_total_pressure_m2_s2": 835.062278623871
+        }
+      ],
+      "kinematic_total_pressure_loss_m2_s2": 22.58964394019631,
+      "total_pressure_loss_coefficient": 0.023125697610815,
+      "native_boundary_flux": {
+        "inlet_m3_s": 0.057032143999890005,
+        "outlet_m3_s": 0.057032144005327995,
+        "relative_imbalance": 9.53495687593451e-11
+      },
+      "sampled_section_relative_flux_difference": 0.0026077909891767093,
+      "reverse_flow_area_over_h2": 2.297499999999992,
+      "downstream_lower_wall_y_plus_median": 0.6768482701,
+      "downstream_lower_wall_y_plus_95th_percentile": 1.4237729105999997,
+      "profile_reference_velocity_m_s": 46.69203780635533,
+      "experimental_profile_rmse_over_u_ref": 0.041044718979439426,
+      "reattachment_error_x_over_h": 0.26885025770439874,
+      "late_iteration_check": {
+        "previous_solver_iteration": 3400.0,
+        "previous_reattachment_x_over_h": 6.528846933123911,
+        "previous_reattachment_status": "wall_shear_zero_crossing",
+        "reattachment_shift_over_h": 3.324580487351625e-06,
+        "previous_total_pressure_loss_coefficient": 0.02310491380666304,
+        "total_pressure_loss_coefficient_shift": 2.078380415196021e-05,
+        "loss_shift_percent_of_previous": 0.08995404322160483,
+        "shift_exceeds_screening_limits": false
+      }
+    },
+    "step-refined": {
+      "cells": 38988,
+      "solver_iteration": 3600.0,
+      "ramp_length_over_h": 0.0,
+      "reattachment_x_over_h": 6.528730793446839,
+      "reattachment_status": "wall_shear_zero_crossing",
+      "section_volume_and_total_pressure": [
+        {
+          "x_over_h": -4.0,
+          "volume_flux_m3_s": 0.05701772806883087,
+          "mean_kinematic_total_pressure_m2_s2": 854.1695262780212
+        },
+        {
+          "x_over_h": 20.0,
+          "volume_flux_m3_s": 0.05696706621165508,
+          "mean_kinematic_total_pressure_m2_s2": 830.380868080277
+        }
+      ],
+      "kinematic_total_pressure_loss_m2_s2": 23.788658197744212,
+      "total_pressure_loss_coefficient": 0.02435316455206098,
+      "native_boundary_flux": {
+        "inlet_m3_s": 0.057032143996790005,
+        "outlet_m3_s": 0.0570321439619,
+        "relative_imbalance": 6.117604057058068e-10
+      },
+      "sampled_section_relative_flux_difference": 0.000888528162936113,
+      "reverse_flow_area_over_h2": 2.3624999999999914,
+      "downstream_lower_wall_y_plus_median": 0.44850227475000004,
+      "downstream_lower_wall_y_plus_95th_percentile": 0.8815052143249995,
+      "profile_reference_velocity_m_s": 46.590633828662426,
+      "experimental_profile_rmse_over_u_ref": 0.041765540834094325,
+      "reattachment_error_x_over_h": 0.2687307934468395,
+      "solver_exit_code": 0,
+      "solution_is_runtime_checkpoint": false,
+      "late_iteration_check": {
+        "previous_solver_iteration": 3400.0,
+        "previous_reattachment_x_over_h": 6.5220418647508795,
+        "previous_reattachment_status": "wall_shear_zero_crossing",
+        "reattachment_shift_over_h": 0.006688928695959717,
+        "previous_total_pressure_loss_coefficient": 0.023675355352753155,
+        "total_pressure_loss_coefficient_shift": 0.0006778091993078252,
+        "loss_shift_percent_of_previous": 2.8629314711806604,
+        "shift_exceeds_screening_limits": true
+      }
+    },
+    "taper-nominal": {
+      "cells": 14208,
+      "solver_iteration": 3600.0,
+      "ramp_length_over_h": 4.0,
+      "reattachment_x_over_h": 4.6250177540435065,
+      "reattachment_status": "wall_shear_zero_crossing",
+      "section_volume_and_total_pressure": [
+        {
+          "x_over_h": -4.0,
+          "volume_flux_m3_s": 0.05700000332327226,
+          "mean_kinematic_total_pressure_m2_s2": 842.3503863177107
+        },
+        {
+          "x_over_h": 20.0,
+          "volume_flux_m3_s": 0.056850996187976295,
+          "mean_kinematic_total_pressure_m2_s2": 828.5004806003532
+        }
+      ],
+      "kinematic_total_pressure_loss_m2_s2": 13.849905717357501,
+      "total_pressure_loss_coefficient": 0.014178564850594273,
+      "native_boundary_flux": {
+        "inlet_m3_s": 0.057032143999890005,
+        "outlet_m3_s": 0.05703214430325,
+        "relative_imbalance": 5.319105605525334e-09
+      },
+      "sampled_section_relative_flux_difference": 0.0026141601159367675,
+      "reverse_flow_area_over_h2": 0.01749999999999994,
+      "downstream_lower_wall_y_plus_median": 0.5293157282000001,
+      "downstream_lower_wall_y_plus_95th_percentile": 1.4248528321999998,
+      "late_iteration_check": {
+        "previous_solver_iteration": 3400.0,
+        "previous_reattachment_x_over_h": 4.625017749342244,
+        "previous_reattachment_status": "wall_shear_zero_crossing",
+        "reattachment_shift_over_h": 4.7012624904141376e-09,
+        "previous_total_pressure_loss_coefficient": 0.01417859160066458,
+        "total_pressure_loss_coefficient_shift": -2.6750070306405527e-08,
+        "loss_shift_percent_of_previous": -0.00018866521485216977,
+        "shift_exceeds_screening_limits": false
+      }
+    },
+    "taper-refined": {
+      "cells": 31968,
+      "solver_iteration": 3600.0,
+      "ramp_length_over_h": 4.0,
+      "reattachment_x_over_h": 4.484983286855269,
+      "reattachment_status": "wall_shear_zero_crossing",
+      "section_volume_and_total_pressure": [
+        {
+          "x_over_h": -4.0,
+          "volume_flux_m3_s": 0.05701813366627214,
+          "mean_kinematic_total_pressure_m2_s2": 838.6647860768413
+        },
+        {
+          "x_over_h": 20.0,
+          "volume_flux_m3_s": 0.05696524335494461,
+          "mean_kinematic_total_pressure_m2_s2": 824.2906793679911
+        }
+      ],
+      "kinematic_total_pressure_loss_m2_s2": 14.374106708850263,
+      "total_pressure_loss_coefficient": 0.014715205164564874,
+      "native_boundary_flux": {
+        "inlet_m3_s": 0.057032143996790005,
+        "outlet_m3_s": 0.05703214396721,
+        "relative_imbalance": 5.186549731263883e-10
+      },
+      "sampled_section_relative_flux_difference": 0.0009276050955490887,
+      "reverse_flow_area_over_h2": 0.004999999999999983,
+      "downstream_lower_wall_y_plus_median": 0.38244376565,
+      "downstream_lower_wall_y_plus_95th_percentile": 0.9674270232399995,
+      "solver_exit_code": 0,
+      "solution_is_runtime_checkpoint": false,
+      "late_iteration_check": {
+        "previous_solver_iteration": 3400.0,
+        "previous_reattachment_x_over_h": 4.484961175021407,
+        "previous_reattachment_status": "wall_shear_zero_crossing",
+        "reattachment_shift_over_h": 2.2111833861693242e-05,
+        "previous_total_pressure_loss_coefficient": 0.014716089595966634,
+        "total_pressure_loss_coefficient_shift": -8.844314017594085e-07,
+        "loss_shift_percent_of_previous": -0.006009962062216666,
+        "shift_exceeds_screening_limits": false
+      }
+    }
+  },
+  "geometry_comparison": {
+    "nominal": {
+      "delta_loss_coefficient_taper_minus_step": -0.008947132760220727,
+      "percent_loss_change_taper_vs_step": -38.68913669456828,
+      "delta_reverse_flow_area_over_h2_taper_minus_step": -2.279999999999992
+    },
+    "refined": {
+      "delta_loss_coefficient_taper_minus_step": -0.009637959387496106,
+      "percent_loss_change_taper_vs_step": -39.57579872994558,
+      "delta_reverse_flow_area_over_h2_taper_minus_step": -2.3574999999999915
+    }
+  },
+  "refinement_sensitivity": {
+    "step": {
+      "delta_loss_coefficient_refined_minus_nominal": 0.0012274669412459804,
+      "delta_reverse_flow_area_over_h2_refined_minus_nominal": 0.0649999999999995,
+      "delta_reattachment_over_h_refined_minus_nominal": -0.00011946425755926526
+    },
+    "taper": {
+      "delta_loss_coefficient_refined_minus_nominal": 0.0005366403139706009,
+      "delta_reverse_flow_area_over_h2_refined_minus_nominal": -0.012499999999999956,
+      "delta_reattachment_over_h_refined_minus_nominal": -0.14003446718823742
+    }
+  },
+  "flow_comparison_mesh": "nominal"
+}

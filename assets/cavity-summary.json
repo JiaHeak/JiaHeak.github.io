@@ -1,0 +1,106 @@
+{
+  "previous_time_s": 4.0,
+  "final_time_s": 5.0,
+  "steady_threshold_over_u_lid": 0.0001,
+  "interior_samples_per_component": 15,
+  "runs": {
+    "20": {
+      "mesh_cells_per_side": 20,
+      "interior_centerline_rmse": {
+        "u_over_u_lid": 0.006176357468226783,
+        "v_over_u_lid": 0.00616032046446233
+      },
+      "interior_centerline_max_error": {
+        "u_over_u_lid": 0.01286143662799999,
+        "v_over_u_lid": 0.008352225452299994
+      },
+      "centerline_max_late_change": {
+        "u_over_u_lid": 1.4999995689990442e-10,
+        "v_over_u_lid": 1.4999998465548003e-10
+      },
+      "whole_field_max_late_change_over_u_lid": 2.000000165480742e-10,
+      "steady_to_threshold": true
+    },
+    "40": {
+      "mesh_cells_per_side": 40,
+      "interior_centerline_rmse": {
+        "u_over_u_lid": 0.001128047145799902,
+        "v_over_u_lid": 0.004263313056189212
+      },
+      "interior_centerline_max_error": {
+        "u_over_u_lid": 0.0026712870131999633,
+        "v_over_u_lid": 0.008510279996199993
+      },
+      "centerline_max_late_change": {
+        "u_over_u_lid": 1.377500000177001e-08,
+        "v_over_u_lid": 1.5349999993308217e-08
+      },
+      "whole_field_max_late_change_over_u_lid": 1.6750000000073997e-08,
+      "steady_to_threshold": true
+    },
+    "80": {
+      "mesh_cells_per_side": 80,
+      "interior_centerline_rmse": {
+        "u_over_u_lid": 0.002056348502094398,
+        "v_over_u_lid": 0.004884413647149954
+      },
+      "interior_centerline_max_error": {
+        "u_over_u_lid": 0.004440708904000168,
+        "v_over_u_lid": 0.009029122661599914
+      },
+      "centerline_max_late_change": {
+        "u_over_u_lid": 1.0405000000490716e-08,
+        "v_over_u_lid": 4.599999992027648e-09
+      },
+      "whole_field_max_late_change_over_u_lid": 3.627897499999962e-07,
+      "steady_to_threshold": true
+    },
+    "80-half-dt": {
+      "mesh_cells_per_side": 80,
+      "interior_centerline_rmse": {
+        "u_over_u_lid": 0.0020554339688557167,
+        "v_over_u_lid": 0.004885324684938678
+      },
+      "interior_centerline_max_error": {
+        "u_over_u_lid": 0.004439735408800133,
+        "v_over_u_lid": 0.009030636187199903
+      },
+      "centerline_max_late_change": {
+        "u_over_u_lid": 2.699999973598821e-09,
+        "v_over_u_lid": 5.5849999971990805e-09
+      },
+      "whole_field_max_late_change_over_u_lid": 1.5483268999999956e-07,
+      "steady_to_threshold": true
+    }
+  },
+  "mesh_refinement": [
+    {
+      "from": "20",
+      "to": "40",
+      "max_change_at_interior_reference_points": {
+        "u_over_u_lid": 0.01166693798119997,
+        "v_over_u_lid": 0.011757765252100011
+      }
+    },
+    {
+      "from": "40",
+      "to": "80",
+      "max_change_at_interior_reference_points": {
+        "u_over_u_lid": 0.0032157840636000135,
+        "v_over_u_lid": 0.0030000002562000083
+      }
+    }
+  ],
+  "fine_grid_time_step_check": {
+    "centerline_max_change": {
+      "u_over_u_lid": 1.908250000015599e-06,
+      "v_over_u_lid": 1.937299999976716e-06
+    },
+    "whole_field_max_change_over_u_lid": 0.0029779815000000043,
+    "whole_field_max_location": {
+      "x_over_l": 0.99375,
+      "y_over_l": 0.99375,
+      "component": "u"
+    }
+  }
+}
