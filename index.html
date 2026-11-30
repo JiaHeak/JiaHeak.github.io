@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CFD engineering portfolio with a Re = 100 cavity benchmark and a backward-facing step versus tapered expansion study, including validation and numerical sensitivity.">
+<title>CFD engineering | Selected work</title>
+<link rel="stylesheet" href="style.css">
+<script src="wake.js" defer></script>
+<script src="gallery.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<header class="site-header wrap">
+  <a class="brand" href="#top">CFD portfolio<span class="brand-mark" aria-hidden="true"></span></a>
+  <nav aria-label="Main navigation"><a href="#cavity">Cavity</a><a href="#expansion">Expansion</a><a href="#workflow">Workflow</a></nav>
+</header>
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Computational fluid dynamics</p>
+      <h1 id="hero-title">Understanding flow.<br><em>Testing</em> the prediction.</h1>
+      <p class="lead">Two engineering studies spanning laminar recirculation and turbulent separation, with reference comparisons, numerical checks, and reproducible workflows.</p>
+      <p>Created by JiaHeak with assistance from Codex, these introductory CFD studies document the first steps in building practical simulation experience.</p>
+      <a class="button primary" href="#work">Explore the studies</a>
+      <p class="tools">OpenFOAM · Gmsh · Python · ParaView · Docker</p>
+    </div>
+    <figure class="wake">
+      <canvas id="flow" tabindex="0" aria-label="Interactive cylinder and illustrative flow field" aria-describedby="instructions">Interactive flow illustration requires Canvas 2D support.</canvas>
+      <figcaption>
+        <div><strong>Explore the flow</strong><span id="instructions">Move your cursor or drag. Use arrow keys when focused.</span><small>Illustrative browser animation</small></div>
+        <div class="controls"><button id="grid" aria-pressed="true" type="button">Grid</button><button id="playback" type="button">Pause</button><button id="reset" type="button">Reset</button></div>
+      </figcaption>
+    </figure>
+  </section>
+  <div class="section-intro wrap" id="work"><p class="eyebrow">Selected engineering studies</p><p>From boundary conditions to a result that can be checked.</p></div>
+
+  <article class="study wrap" id="cavity">
+    <div class="study-heading"><div><p class="eyebrow">Laminar benchmark · Compared with Ghia et al.</p><h2>Lid-driven cavity</h2></div><p>Can a simple solver setup reproduce the recirculation and velocity profiles of a published benchmark?</p></div>
+    <div class="study-grid">
+      <figure class="image-card"><a class="zoom" href="assets/cavity-flow.png" data-caption="Velocity magnitude and streamlines, Re = 100, 80 × 80 mesh at 5 s."><img src="assets/cavity-flow.png" width="1000" height="960" alt="Velocity magnitude and clockwise recirculation in the square lid-driven cavity" loading="lazy"></a><figcaption>Velocity magnitude and streamlines · 80 × 80 · 5 s</figcaption></figure>
+      <div class="study-copy">
+        <h3>A controlled test of the numerical workflow</h3>
+        <p>A 0.1 m square cavity is driven by a lid moving at 1 m/s. With ν = 0.001 m²/s, Re = 100. The other walls use no slip, and the front and back faces use a two-dimensional empty condition.</p>
+        <dl class="facts"><div><dt>Solver</dt><dd>icoFoam · laminar · PISO</dd></div><div><dt>Meshes</dt><dd>20 × 20, 40 × 40, 80 × 80</dd></div><div><dt>Time step</dt><dd>0.001 s, plus 0.0005 s on the fine grid</dd></div><div><dt>Reference</dt><dd>Ghia, Ghia &amp; Shin (1982)</dd></div></dl>
+        <div class="takeaway"><strong>0.32% of lid speed</strong><p>Maximum centerline change from 40 × 40 to 80 × 80 at the interior reference locations, down from 1.18% for the first refinement.</p></div>
+        <p>All four runs reached 5 s and met the field-change threshold of 10⁻⁴ U<sub>lid</sub> between 4 and 5 s. Meshes passed <code>checkMesh</code>.</p>
+      </div>
+    </div>
+    <figure class="image-card wide"><a class="zoom" href="assets/cavity-centerlines.png" data-caption="Velocity centerlines across three mesh levels and the fine-grid time-step check, compared with Ghia et al."><img src="assets/cavity-centerlines.png" alt="Horizontal and vertical velocity centerlines compared with the Ghia Re 100 tabulated reference" loading="lazy"></a><figcaption>Centerline comparisons · 15 interior reference points per velocity component</figcaption></figure>
+    <div class="evidence-grid">
+      <div><h3>Agreement and mesh sensitivity</h3><div class="table-scroll"><table><caption>Interior centerline RMSE, normalized by lid speed</caption><thead><tr><th scope="col">Mesh</th><th scope="col">u / U<sub>lid</sub></th><th scope="col">v / U<sub>lid</sub></th></tr></thead><tbody><tr><th scope="row">20 × 20</th><td>0.00618</td><td>0.00616</td></tr><tr><th scope="row">40 × 40</th><td>0.00113</td><td>0.00426</td></tr><tr><th scope="row">80 × 80</th><td>0.00206</td><td>0.00488</td></tr><tr><th scope="row">80 × 80, half Δt</th><td>0.00206</td><td>0.00489</td></tr></tbody></table></div></div>
+      <div class="interpretation"><h3>What the checks reveal</h3><p>The 40 × 40 mesh gives the lowest reference RMSE. Refinement reduces the difference between meshes, while reference error varies non-monotonically.</p><p>Halving Δt changes the fine-grid centerlines by at most 1.94 × 10⁻⁶ U<sub>lid</sub>. The maximum whole-field change is larger at 0.00298 U<sub>lid</sub>, beside the moving-lid corner.</p><div class="links"><a href="assets/cavity-summary.json">Numerical summary</a><a href="https://doi.org/10.1016/0021-9991%2882%2990058-4">Ghia et al. reference</a></div></div>
+    </div>
+  </article>
+
+  <article class="study wrap" id="expansion">
+    <div class="study-heading"><div><p class="eyebrow">Steady RANS · Experimental baseline and design prediction</p><h2>Shaping the expansion</h2></div><p>How does replacing an abrupt step with a taper change separation and total-pressure loss?</p></div>
+    <figure class="image-card wide"><a class="zoom" href="assets/expansion-flow.png" data-caption="Nominal backward-facing step and tapered expansion with the same streamwise velocity scale."><img src="assets/expansion-flow.png" width="1500" height="930" alt="Side-by-side step and taper velocity contours with a shared scale showing reverse flow behind the step" loading="lazy"></a><figcaption>Nominal meshes · Shared streamwise velocity scale · Red indicates reverse flow</figcaption></figure>
+    <div class="evidence-grid expansion-intro">
+      <div><h3>A benchmark before a design comparison</h3><p>The Driver–Seegmiller backward-facing step provides the experimental baseline at Re<sub>H</sub> ≈ 36,000. A second geometry replaces the lower-wall step with a taper spanning x/H = 0 to 4.</p><p>Both geometries use the same inlet speed of 44.2 m/s, fluid properties, and inlet and outlet heights. Gmsh generates the refined, one-cell-thick meshes. OpenFOAM <code>simpleFoam</code> solves steady RANS with k–ω SST.</p></div>
+      <div class="takeaway"><strong>38.7% lower loss</strong><p>The nominal taper predicts a lower section-to-section total-pressure loss coefficient than the nominal step, measured between x/H = −4 and 20.</p><p class="small">K falls from 0.02313 to 0.01418. This is a numerical design prediction.</p></div>
+    </div>
+    <div class="evidence-grid figures">
+      <figure class="image-card"><a class="zoom" href="assets/expansion-validation.png" data-caption="Baseline velocity profile and wall-shear zero crossing compared with Driver–Seegmiller measurements."><img src="assets/expansion-validation.png" alt="Experimental velocity profile comparison and wall-shear zero crossing for nominal and refined step meshes" loading="lazy"></a><figcaption>Baseline comparison with experiment · Open figures for full detail</figcaption></figure>
+      <figure class="image-card"><a class="zoom" href="assets/expansion-streamlines.png" data-caption="Flow comparison and separation structure for the step and tapered expansion."><img src="assets/expansion-streamlines.png" alt="Computed flow comparison with streamlines in the abrupt step and tapered expansion" loading="lazy"></a><figcaption>Flow structure and separation in both geometries</figcaption></figure>
+    </div>
+    <div class="evidence-grid">
+      <div><h3>Quantified design comparison</h3><div class="table-scroll"><table><caption>Reattachment distance and total-pressure loss coefficient</caption><thead><tr><th scope="col">Case</th><th scope="col">x<sub>r</sub> / H</th><th scope="col">K</th></tr></thead><tbody><tr><th scope="row">Step · nominal</th><td>6.529</td><td>0.02313</td></tr><tr><th scope="row">Step · refined</th><td>6.529</td><td>0.02435</td></tr><tr><th scope="row">Taper · nominal</th><td>4.625</td><td>0.01418</td></tr><tr><th scope="row">Taper · refined</th><td>4.485</td><td>0.01472</td></tr></tbody></table></div><p class="small">Reattachment is measured from x/H = 0. K includes wall friction over the measurement span.</p></div>
+      <div class="interpretation"><h3>Where the prediction needs care</h3><p>The step predicts x<sub>r</sub>/H = 6.529 against the measured 6.26 ± 0.10, outside the reported uncertainty. Velocity-profile RMSE at x/H = 4 is approximately 0.041 of the upstream reference speed.</p><p>All four runs reached 3,600 iterations. The refined step’s K changed by 2.86% over the final 200 iterations, exceeding the 1% screening threshold. Its result retains iteration sensitivity. The other runs changed by less than 0.1%.</p><div class="links"><a href="assets/expansion-summary.json">Numerical summary</a><a href="https://tmbwg.github.io/turbmodels/backstep_val.html">Experimental benchmark</a></div></div>
+    </div>
+  </article>
+
+  <section class="workflow wrap" id="workflow">
+    <div><p class="eyebrow">Reproducible engineering</p><h2>Every figure has<br>a workflow behind it.</h2></div>
+    <div><p>Both studies use OpenCFD OpenFOAM v2512 in the pinned <code>opencfd/openfoam-default:2512</code> Docker environment on linux/arm64.</p><dl class="facts"><div><dt>Prepare</dt><dd>Parameterized geometry and case inputs</dd></div><div><dt>Check</dt><dd>Mesh quality, solver logs, and stabilization</dd></div><div><dt>Compare</dt><dd>Python analysis, reference data, and sensitivity checks</dd></div><div><dt>Communicate</dt><dd>ParaView fields and quantitative plots</dd></div></dl><a class="button" href="assets/study-notes.md" download>Download methods and run notes</a></div>
+  </section>
+</main>
+<footer class="wrap"><span>CFD engineering · Selected work</span><a href="#top">Back to top</a></footer>
+<dialog id="viewer" aria-label="Expanded result figure"><button class="close" type="button">Close</button><img alt=""><p></p></dialog>
+</body>
+</html>
