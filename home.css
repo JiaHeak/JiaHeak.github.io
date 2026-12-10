@@ -1,0 +1,27 @@
+.header-identity{display:flex;align-items:center;flex-wrap:wrap;gap:20px}
+.header-identity .github-profile{background:var(--accent);border-color:var(--accent);color:#fffdf8;font-weight:700;box-shadow:0 4px 12px #a4452d33}
+.header-identity .github-profile:hover{background:#82351f;border-color:#82351f}
+.personal-hero{padding-block:82px 64px;gap:64px}
+.personal-hero h1{font-size:clamp(3.5rem,6.5vw,6.2rem)}
+.personal-hero .lead{font-size:1.2rem;max-width:44ch}
+.personal-hero .intro{max-width:51ch}
+.personal-hero .wake{transform:rotate(1deg)}
+.eyebrow,.tools{font-size:.875rem}
+.collections{padding-block:20px 64px}
+.collection-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:28px}
+.collection-heading h2{font-size:2rem}
+.collection-heading p{margin:0;max-width:36ch}
+.collection-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.collection{border:1px solid var(--rule);border-radius:14px;background:#faf7f1;padding:28px;display:flex;flex-direction:column;align-items:start}
+.collection h3{font-family:Georgia,serif;font-size:2rem;font-weight:400;margin:0 0 16px}
+.collection p{flex:1;margin-bottom:24px}
+.collection .status{display:block;font-size:.875rem;color:var(--muted);margin-top:14px}
+.collection.featured{border-color:#c9a493;background:#f2e7dc}
+.about{display:grid;grid-template-columns:1fr 1.5fr;gap:64px;padding-block:56px 64px;border-top:1px solid var(--rule)}
+.about h2{font-family:Georgia,serif;font-weight:400}
+.about .links{font-size:1rem}
+.empty-page{min-height:calc(100svh - 190px);padding-block:100px}
+.empty-page h1{font-family:Georgia,serif;font-weight:400;color:var(--accent)}
+footer{font-size:.875rem;flex-wrap:wrap}
+@media(max-width:1000px){.personal-hero{gap:30px}.collection{padding:22px}.about{gap:32px}}
+@media(max-width:720px){.personal-hero{padding-block:48px}.personal-hero .wake{transform:none}.collection-grid,.about{grid-template-columns:1fr}.collection-heading{display:block}.collection-heading p{margin-top:18px}.collection p{max-width:50ch}.about{padding-block:40px;gap:26px}.collections{padding-bottom:40px}.empty-page{padding-block:64px}}
