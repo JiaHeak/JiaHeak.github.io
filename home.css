@@ -1,6 +1,13 @@
 .header-identity{display:flex;align-items:center;flex-wrap:wrap;gap:20px}
 .header-identity .github-profile{background:var(--accent);border-color:var(--accent);color:#fffdf8;font-weight:700;box-shadow:0 4px 12px #a4452d33}
 .header-identity .github-profile:hover{background:#82351f;border-color:#82351f}
+.site-header nav{gap:10px}
+.site-header nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:1px solid #a4452d;border-radius:999px;background:#a4452d;color:#fffdf8;font-size:.94rem;font-weight:700;box-shadow:0 4px 12px #a4452d20;transition:background .18s,transform .18s,box-shadow .18s}
+.site-header nav a:hover,.site-header nav a[aria-current="page"]{background:#783421;border-color:#783421;transform:translateY(-2px);box-shadow:0 6px 16px #a4452d33}
+.site-header nav a[href="#about"]{background:#faf7f1;color:#873820}
+@media(max-width:720px){.site-header nav{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.site-header nav a{padding:10px 8px;font-size:.875rem}}
+@media(max-width:480px){.site-header nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.site-header nav a{transition:none}.site-header nav a:hover{transform:none}}
 .personal-hero{padding-block:82px 64px;gap:64px}
 .personal-hero h1{font-size:clamp(3.5rem,6.5vw,6.2rem)}
 .personal-hero .lead{font-size:1.2rem;max-width:44ch}
